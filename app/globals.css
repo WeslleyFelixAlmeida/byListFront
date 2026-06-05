@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Sora:wght@300;400;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bl-bg:        #F0F6FF;
+  --bl-white:     #FFFFFF;
+  --bl-primary:   #2563EB;
+  --bl-primary-h: #1d4ed8;
+  --bl-dark:      #1E3A6E;
+  --bl-border:    #93C5FD;
+  --bl-pale:      #DBEAFE;
+  --bl-muted:     #6B84AC;
+  --bl-green:     #22C55E;
+  --bl-red:       #EF4444;
+  --bl-yellow:    #D97706;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bl-bg);
+  color: var(--bl-dark);
+  font-family: 'Sora', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6,
+.nunito { font-family: 'Nunito', sans-serif; }
+
+/* ── Shared input style ── */
+.bl-input {
+  width: 100%;
+  padding: 10px 16px;
+  border: 1.5px solid var(--bl-border);
+  border-radius: 12px;
+  background: #F8FBFF;
+  color: var(--bl-dark);
+  font-family: 'Sora', sans-serif;
+  font-size: 0.9rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.bl-input:focus {
+  outline: none;
+  border-color: var(--bl-primary);
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.14);
+}
+.bl-input::placeholder { color: #93A8C8; }
+
+/* ── Shared button styles ── */
+.bl-btn-primary {
+  background: var(--bl-primary);
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  border-radius: 12px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.15s, box-shadow 0.18s;
+  box-shadow: 0 4px 18px rgba(37,99,235,0.22);
+  border: none;
+}
+.bl-btn-primary:hover:not(:disabled) {
+  background: var(--bl-primary-h);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(37,99,235,0.32);
+}
+.bl-btn-primary:active { transform: translateY(0); }
+.bl-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.bl-btn-ghost {
+  background: transparent;
+  color: var(--bl-primary);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  border-radius: 12px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.15s;
+  border: 1.5px solid var(--bl-border);
+}
+.bl-btn-ghost:hover:not(:disabled) {
+  background: var(--bl-pale);
+  transform: translateY(-1px);
+}
+
+.bl-btn-danger {
+  background: var(--bl-red);
+  color: #fff;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 800;
+  border-radius: 12px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.15s;
+  border: none;
+}
+.bl-btn-danger:hover:not(:disabled) {
+  background: #dc2626;
+  transform: translateY(-1px);
+}
+.bl-btn-danger:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* ── Card ── */
+.bl-card {
+  background: var(--bl-white);
+  border: 1.5px solid var(--bl-pale);
+  border-radius: 20px;
+  box-shadow: 0 4px 24px rgba(37,99,235,0.08);
+}
+
+/* ── Toast animations ── */
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.bl-toast { animation: toastIn 0.3s ease both; }
+
+/* ── Page enter animation ── */
+@keyframes blCardIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+.bl-card-enter { animation: blCardIn 0.5s cubic-bezier(0.22,1,0.36,1) both; }
+
+/* ── Blobs ── */
+.bl-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  opacity: 0.35;
+  pointer-events: none;
+  animation: blBlobDrift 10s ease-in-out infinite alternate;
+}
+.bl-blob-2 { animation-delay: -5s; }
+@keyframes blBlobDrift {
+  from { transform: translate(0,0) scale(1); }
+  to   { transform: translate(28px,-28px) scale(1.07); }
+}
+
+/* ── Loading spinner ── */
+@keyframes spin { to { transform: rotate(360deg); } }
+.bl-spin { animation: spin 0.8s linear infinite; }
+
+/* Sidebar nav button active */
+.bl-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 14px;
+  padding: 10px 12px;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+  font-family: 'Nunito', sans-serif;
+  font-weight: 700;
+  color: var(--bl-primary);
+  background: transparent;
+  border: none;
+  width: 100%;
+}
+.bl-nav-btn:hover  { background: var(--bl-pale); }
+.bl-nav-btn.active { background: var(--bl-pale); color: var(--bl-dark); }
